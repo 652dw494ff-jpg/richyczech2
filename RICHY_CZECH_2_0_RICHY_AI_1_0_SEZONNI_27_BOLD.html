@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f2e9">
+<title>RICHY CZECH 2.0 · RICHY AI 1.0</title>
+<style>
+:root{--bg:#f6f3eb;--card:#fffefa;--ink:#24231f;--muted:#66645d;--line:#e4e0d6;--accent:#a74728;--accent-soft:#fff0e7;--green:#315d43;--green-bg:#e9f2e6;--red:#9c3930;--red-bg:#faeae7;--shadow:0 8px 26px rgba(55,43,29,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 20px}.brand{font-size:23px;font-weight:950;letter-spacing:-1.1px}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--muted);font-weight:750;letter-spacing:.08em}
+.hero{background:#f9e9d8;border:1px solid #efd9c5;border-radius:26px;padding:30px;position:relative;overflow:hidden}.hero:after{content:"＋";position:absolute;right:24px;top:8px;font-size:72px;color:#b76a4d22;font-weight:300}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.04;letter-spacing:-1.8px;margin:0 0 10px}.hero p{margin:0;color:#62564c;font-size:17px;line-height:1.5;max-width:570px}
+h2{font-size:23px;letter-spacing:-.7px;margin:30px 0 14px}.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.topic{border:1.5px solid var(--line);border-radius:19px;background:var(--card);padding:17px;text-align:left;cursor:pointer;color:inherit;min-height:145px;transition:.15s}.topic:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.topic.active{border:2px solid var(--accent);background:#fff8f1;padding:16.5px}.topic .ico{width:39px;height:39px;border-radius:12px;background:#f4eee5;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:22px;margin-bottom:12px}.topic strong{display:block;font-size:18px;margin-bottom:4px}.topic small{color:var(--muted);font-size:14px;line-height:1.35}.count{float:right;color:var(--muted);font-size:13px;font-weight:750}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.level{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:14px;text-align:left;cursor:pointer;color:var(--ink)}.level.active{border:2px solid var(--accent);background:#fff8f1;padding:13.5px}.level .level-icon{font-size:20px;color:var(--accent);font-weight:900;margin-bottom:7px}.level strong{display:block;font-size:16px}.level small{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.35}.panel{background:var(--card);border:1px solid var(--line);border-radius:23px;padding:24px;margin-top:20px;box-shadow:var(--shadow)}.eyebrow{font-weight:800;color:var(--accent);font-size:14px}.eyebrow span{color:#aaa;margin:0 8px}.panel h2{margin:10px 0 18px;font-size:clamp(24px,4vw,32px)}.question{min-height:142px;border:1px solid #e8e3d8;border-radius:19px;background:#f7f4ed;display:grid;place-items:center;text-align:center;padding:22px;font-family:Georgia,serif;font-size:clamp(29px,6vw,42px);letter-spacing:.2px}.source-word{display:inline-block;font:850 18px system-ui,sans-serif;letter-spacing:.04em;color:var(--accent);background:#fff;border:1px solid #e8cdbb;border-radius:12px;padding:9px 16px;margin:0 auto 13px}.question-text{font:600 clamp(19px,3.2vw,25px)/1.45 system-ui,sans-serif;letter-spacing:0;color:var(--ink)}.question .sub{display:block;font:600 14px system-ui;color:var(--muted);margin-top:12px}.answer-label{font-size:19px;font-weight:850;margin:22px 0 9px}.answer-row{display:flex;gap:10px}.answer-row input{min-width:0;flex:1;border:1.5px solid #d8d3c8;border-radius:14px;padding:15px 16px;font-size:20px;background:#fffefa;color:var(--ink);outline:none}.answer-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a7472818}.btn{border:0;border-radius:13px;padding:14px 19px;font-weight:850;font-size:16px;cursor:pointer;background:var(--accent);color:white}.btn.secondary{background:#fffefa;color:var(--ink);border:1.5px solid #d8d3c8}.btn:disabled{opacity:.45;cursor:not-allowed}.feedback{margin-top:13px;border-radius:14px;padding:14px 16px;font-weight:650;line-height:1.45;display:none}.feedback.good{display:block;background:var(--green-bg);color:var(--green)}.feedback.bad{display:block;background:var(--red-bg);color:var(--red)}.actions{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);margin-top:20px;padding-top:17px}.linkbtn{border:0;background:none;color:var(--accent);font-weight:800;font-size:16px;cursor:pointer;padding:10px 0}.progress{margin-top:20px}.progress-head{display:flex;justify-content:space-between;align-items:end;gap:10px}.progress-head h2{margin:0 0 12px}.big{font-size:42px;font-weight:950;letter-spacing:-2px}.bar{height:10px;background:#e9e5db;border-radius:20px;overflow:hidden;margin:12px 0 22px}.bar div{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .25s}.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}.tile{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:#f7f4ed;font-weight:850;font-size:16px;color:var(--ink)}.tile.done{background:var(--green-bg);color:var(--green);border-color:#d6e5d2}.tile.current{outline:2px solid var(--accent);outline-offset:1px}.legend{display:flex;gap:18px;color:var(--muted);font-size:13px;margin-top:14px;flex-wrap:wrap}.dot{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;background:#f7f4ed;border:1px solid var(--line)}.dot.done{background:var(--green-bg);border-color:#d6e5d2}.foot{color:var(--muted);font-size:13px;margin-top:22px;text-align:center}
+@media(max-width:650px){.levels{gap:7px}.level{padding:10px}.level.active{padding:9.5px}.level strong{font-size:14px}.level small{font-size:11px}.wrap{padding:14px 13px 35px}.hero{padding:23px 20px}.topics{gap:8px}.topic{padding:12px;min-height:136px}.topic.active{padding:11.5px}.topic strong{font-size:15px}.topic small{font-size:12px}.topic .ico{width:34px;height:34px}.panel{padding:18px}.answer-row{flex-direction:column}.answer-row .btn{width:100%}.tiles{grid-template-columns:repeat(5,1fr)}.actions{align-items:stretch}.actions button{font-size:14px}.tag{display:none}}
+
+.ai-backdrop{position:fixed;inset:0;background:rgba(20,25,32,.32);z-index:30}
+.ai-panel{position:fixed;z-index:31;right:0;top:0;height:100dvh;width:min(420px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:-16px 0 48px rgba(0,0,0,.14);padding:22px;display:flex;flex-direction:column;gap:16px;transform:translateX(105%);transition:transform .24s ease}
+.ai-panel.open{transform:translateX(0)}
+.ai-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
+.ai-brand{font-weight:950;font-size:20px;letter-spacing:-.5px;color:var(--accent)}
+.ai-status,.ai-footnote{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.ai-close{border:0;background:var(--bg);border-radius:12px;width:38px;height:38px;font-size:25px;cursor:pointer;color:var(--ink)}
+.ai-context{padding:15px;border:1.5px solid #d9c8b7;border-radius:16px;background:#fffefa;font-size:14px;line-height:1.65;box-shadow:0 3px 12px rgba(55,43,29,.05)}.ai-context .ai-context-label{display:block;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.1em;margin-bottom:5px}.ai-context .ai-context-answer{display:block;font-weight:800;font-size:14px;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}.ai-context .ai-context-question{display:block;font-weight:850;font-size:16px;margin-top:7px;color:var(--ink)}
+.ai-message{background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:14px;line-height:1.6;white-space:pre-wrap;transition:opacity .18s,background .18s}.ai-message.is-old,.ai-options.is-old{opacity:.42;filter:grayscale(.45)}.ai-message.is-current{border-color:#d8b9a6;background:#fffefa;box-shadow:0 2px 9px rgba(55,43,29,.045)}
+.ai-chat{overflow:auto;display:flex;flex-direction:column;gap:10px;flex:1;min-height:90px}
+.ai-options{display:grid;gap:8px}
+.ai-option{padding:12px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:750;cursor:pointer}
+.ai-option:hover{border-color:var(--accent);background:var(--accent-soft)}
+.ai-choice{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;cursor:pointer;color:var(--ink)}
+.ai-choice:hover{border-color:var(--accent)}
+.ai-result{font-size:14px;line-height:1.6;padding:13px;border-radius:12px;background:var(--green-bg);color:var(--green);font-weight:700;border:1px solid #d6e5d2}
+@media(max-width:600px){.ai-panel{padding:17px}}
+
+
+/* RICHY CZECH · seasonal themes */
+.top-tools{display:flex;align-items:center;gap:14px}.season-toggle{border:1px solid #d8c29a;background:#fffaf0;color:#315b43;border-radius:999px;padding:10px 14px;font:800 13px system-ui;cursor:pointer;white-space:nowrap;box-shadow:0 3px 12px rgba(49,91,67,.08)}.season-toggle:hover{transform:translateY(-1px);border-color:#b98a43}
+body.christmas{--bg:#edf3ee;--card:#fffefa;--ink:#1f3028;--muted:#66756b;--line:#d8e3d9;--accent:#a52f36;--accent-soft:#fbeaec;--green:#285b40;--green-bg:#e8f3e9;--red:#a52f36;--red-bg:#fae9e9;--shadow:0 9px 28px rgba(35,72,49,.09);background:radial-gradient(ellipse at 10% 0%,#e0eee4 0,transparent 36%),radial-gradient(ellipse at 95% 5%,#f7e8d9 0,transparent 30%),var(--bg)}
+body.christmas:before{content:"✦  ·  ❄  ·  ✧  ·  ❄  ·  ✦  ·  ❄  ·  ✧  ·  ❄  ·  ✦";position:absolute;top:0;left:0;right:0;height:7px;overflow:hidden;text-align:center;letter-spacing:clamp(5px,2vw,22px);font-size:10px;line-height:7px;color:#c39a50;background:linear-gradient(90deg,#9d2933,#d7b56d,#2d6849,#d7b56d,#9d2933);z-index:2}
+body.christmas .wrap{position:relative}body.christmas .brand span{color:#2e6849}body.christmas .hero{background:linear-gradient(125deg,#173f32 0%,#235b43 58%,#8d2934 150%);border:1px solid #c5a15e;color:#fff;box-shadow:0 12px 30px rgba(31,74,50,.14)}body.christmas .hero:after{content:"✦";color:#e8cc8a33;font-size:110px;right:30px;top:-3px}body.christmas .hero p{color:#e8eee8}
+body.christmas .topic.active,body.christmas .level.active{background:#f4faf4;border-color:#2f704d}body.christmas .topic .ico{background:#edf5ed;color:#2d6849}body.christmas .question{background:linear-gradient(135deg,#f8f6ed,#edf5ed);border-color:#d7dfd1}body.christmas .source-word{color:#9e3038;border-color:#e4c9a9;background:#fffaf0}body.christmas .btn{background:#a52f36}body.christmas .btn.secondary{background:#fffefa;border-color:#d8e3d9}body.christmas .bar div{background:linear-gradient(90deg,#2e704d,#b38a42,#a52f36)}body.christmas .tile.current{outline-color:#a52f36}body.christmas .ai-brand{color:#2e6849}body.christmas .ai-option:hover,body.christmas .ai-choice:hover{border-color:#2e6849;background:#eff7ef}body.christmas .season-toggle{background:#214d3a;color:#fff;border-color:#c8a45e}body.christmas .foot:after{content:"  ✨ Veselé Vánoce!";color:#a52f36;font-weight:800}
+
+/* RICHY CZECH · spring theme */
+body.spring{--bg:#f1f7ed;--card:#fffefa;--ink:#29352b;--muted:#687768;--line:#dce8d7;--accent:#398052;--accent-soft:#e8f5e9;--green:#34764b;--green-bg:#e8f4e8;--red:#b64b55;--red-bg:#fae9eb;--shadow:0 9px 28px rgba(57,112,68,.08);background:radial-gradient(ellipse at 8% 0%,#e0f1dc 0,transparent 37%),radial-gradient(ellipse at 95% 5%,#fff0d9 0,transparent 32%),var(--bg)}
+body.spring:before{content:"✿  ·  ✧  ·  🌿  ·  ✿  ·  ✧  ·  🌼  ·  ✿  ·  ✧";position:absolute;top:0;left:0;right:0;height:7px;overflow:hidden;text-align:center;letter-spacing:clamp(4px,1.8vw,18px);font-size:10px;line-height:7px;color:#4c9560;background:linear-gradient(90deg,#9bcf9b,#f2d58a,#e8a9b5,#9bcf9b);z-index:2}
+body.spring .wrap{position:relative}body.spring .brand span{color:#398052}body.spring .hero{background:linear-gradient(125deg,#dff0dc 0%,#eff7d9 58%,#f9e6d9 150%);border:1px solid #c9e2c4;color:#294c35;box-shadow:0 12px 30px rgba(57,112,68,.10)}body.spring .hero:after{content:"✿";color:#70a96b33;font-size:110px;right:30px;top:-3px}body.spring .hero p{color:#526b55}
+body.spring .topic.active,body.spring .level.active{background:#f2faf0;border-color:#70a66e}body.spring .topic .ico{background:#e8f4e5;color:#398052}body.spring .question{background:linear-gradient(135deg,#fffaf0,#edf7e9);border-color:#d6e7d0}body.spring .source-word{color:#34764b;border-color:#cfe2c9;background:#fbfff7}body.spring .btn{background:#398052}body.spring .btn.secondary{background:#fffefa;border-color:#dce8d7}body.spring .bar div{background:linear-gradient(90deg,#72ad70,#e7c56e,#d98d9c)}body.spring .tile.current{outline-color:#398052}body.spring .ai-brand{color:#398052}body.spring .ai-option:hover,body.spring .ai-choice:hover{border-color:#70a66e;background:#f0f8ec}body.spring .season-toggle{background:#e5f3df;color:#326d45;border-color:#b9d8b2}body.spring .foot:after{content:"  🌷 Krásné jaro!";color:#398052;font-weight:800}
+
+
+.season-number{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 11px;background:var(--card);color:var(--ink);font-size:12px;font-weight:950;white-space:nowrap;letter-spacing:.03em}
+.exam-countdown{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;padding:17px 20px;border:1px solid #d8dfe8;border-radius:20px;background:linear-gradient(115deg,#f3f6fb,#fffefa);box-shadow:0 6px 20px rgba(48,65,90,.055)}
+.exam-copy{min-width:0}.exam-kicker{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#64758c;margin-bottom:5px}.exam-title{font-size:19px;font-weight:900;letter-spacing:-.4px;color:#25364d}.exam-subtitle{font-size:12px;color:#718096;margin-top:4px;line-height:1.4}.exam-timer{display:flex;gap:8px;flex-shrink:0}.exam-unit{min-width:54px;text-align:center;padding:8px 7px;border-radius:12px;background:#fff;border:1px solid #e1e7ef}.exam-unit strong{display:block;font-size:23px;line-height:1.1;font-weight:950;color:#345a83;font-variant-numeric:tabular-nums}.exam-unit span{display:block;margin-top:4px;font-size:10px;font-weight:800;color:#7a8798;text-transform:uppercase;letter-spacing:.05em}
+body.christmas .exam-countdown{background:linear-gradient(115deg,#edf5ef,#fffaf0);border-color:#d6e3d5}body.christmas .exam-title{color:#244d39}body.christmas .exam-unit strong{color:#2e6849}
+body.spring .exam-countdown{background:linear-gradient(115deg,#eaf5e7,#fff8eb);border-color:#d4e7ce}body.spring .exam-title{color:#315d3b}body.spring .exam-unit strong{color:#398052}
+@media(max-width:650px){.top-tools{gap:7px;flex-wrap:wrap;justify-content:flex-end}.season-toggle{font-size:11px;padding:8px 10px}.top{align-items:flex-start}.exam-countdown{align-items:flex-start;flex-direction:column;padding:15px}.exam-timer{width:100%;gap:6px}.exam-unit{flex:1;min-width:0}.exam-unit strong{font-size:21px}.season-number{font-size:10px;padding:7px 9px}}
+
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">RICHY <span>CZECH</span></div><div class="top-tools"><div class="tag">INTERACTIVE CZECH · PROCVIČOVÁNÍ</div><span class="season-number" id="season-number">SEZÓNA 26</span><button class="season-toggle" id="season-toggle" type="button" aria-pressed="true">🎄 Vánoční vzhled</button></div></header>
+<section class="exam-countdown" aria-label="Odpočet do přijímacích zkoušek 2027">
+ <div class="exam-copy"><div class="exam-kicker">🎓 Důležitý termín</div><div class="exam-title">Odpočet do přijímaček 2027</div><div class="exam-subtitle" id="exam-date-note">První řádný termín JPZ: 12. dubna 2027</div></div>
+ <div class="exam-timer" id="exam-timer"><div class="exam-unit"><strong id="exam-days">—</strong><span>Dní</span></div><div class="exam-unit"><strong id="exam-hours">—</strong><span>Hodin</span></div><div class="exam-unit"><strong id="exam-minutes">—</strong><span>Minut</span></div><div class="exam-unit"><strong id="exam-seconds">—</strong><span>Sekund</span></div></div>
+</section>
+<section class="hero"><h1>Čeština krok za krokem.</h1><p>Vyber si téma, vyřeš úlohu a hned si ověř odpověď. Šest nových tematických oblastí. Procvičuj, ověřuj a zlepšuj svou češtinu.</p></section>
+<h2>Vyber si téma</h2>
+<div class="topics" id="topics">
+<button class="topic active" data-topic="parts"><span class="count" id="count-parts">0/30</span><div class="ico">§</div><strong>Slovní druhy</strong><small>Rozpoznávání a určování všech deseti slovních druhů</small></button>
+<button class="topic" data-topic="syntax"><span class="count" id="count-syntax">0/30</span><div class="ico">⌁</div><strong>Větné členy</strong><small>Podmět, přísudek, rozvíjející větné členy a souvětí</small></button>
+<button class="topic" data-topic="vocabulary"><span class="count" id="count-vocabulary">0/30</span><div class="ico">◇</div><strong>Význam slov</strong><small>Synonyma, antonyma, homonyma, rčení a přísloví</small></button>
+<button class="topic" data-topic="orthography"><span class="count" id="count-orthography">0/30</span><div class="ico">✎</div><strong>Pravopis</strong><small>I/Y, mě/mně, bě/bje, s/z, velká písmena a interpunkce</small></button>
+<button class="topic" data-topic="morphology"><span class="count" id="count-morphology">0/30</span><div class="ico">Aa</div><strong>Tvarosloví</strong><small>Pády, vzory, skloňování, časování a mluvnické kategorie</small></button>
+<button class="topic" data-topic="reading"><span class="count" id="count-reading">0/30</span><div class="ico">▤</div><strong>Práce s textem</strong><small>Porozumění, vyhledávání informací a interpretace textu</small></button>
+</div>
+<h2>Vyber si obtížnost</h2>
+<div class="levels" id="levels">
+<button class="level active" data-level="basics"><div class="level-icon">▮</div><strong>Základy</strong><small>Jednodušší otázky a postupy</small></button>
+<button class="level" data-level="practice"><div class="level-icon">▥</div><strong>Procvičení</strong><small>Více kroků a souvislostí</small></button>
+<button class="level" data-level="challenge"><div class="level-icon">▤</div><strong>Výzva</strong><small>Složitější úlohy a kombinace</small></button>
+</div>
+<section class="panel">
+<div class="eyebrow" id="task-meta">Úloha 1 z 10 <span>|</span> Pravopis</div>
+<h2 id="task-title">Doplň správný pravopis</h2>
+<div class="question" id="question">Doplň: Děti si hrály na vysokém ___.</div>
+<div class="answer-label">Tvoje odpověď</div>
+<div class="answer-row"><input id="answer" autocomplete="off" placeholder="Napiš odpověď" aria-label="Tvoje odpověď"><button class="btn" id="check">Zkontrolovat</button></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions">
+<button class="linkbtn" id="hint" type="button">ⓘ Nápověda</button>
+<button class="linkbtn" id="ai-open" type="button">✦ Pomoc · RICHY AI</button>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+<button class="btn secondary" id="skip" type="button">Přeskočit</button>
+<button class="btn" id="next" type="button" disabled>Další úloha →</button>
+</div></div>
+</section>
+<section class="panel progress">
+<div class="progress-head"><div><h2>Můj postup</h2><div><span class="big" id="total">0</span> <span style="color:var(--muted)">z 180 vyřešeno</span></div></div></div>
+<div class="bar"><div id="bar-fill"></div></div>
+<div class="progress-head"><strong id="progress-topic">Pravopis · Základy</strong><strong id="progress-count">0 / 10</strong></div>
+<div class="tiles" id="tiles"></div>
+<div class="legend"><span><i class="dot"></i> Nevyřešeno</span><span><i class="dot done"></i> Vyřešeno</span></div>
+<div class="actions"><span style="font-size:13px;color:var(--muted)">Postup se ukládá v tomto prohlížeči.</span><button class="linkbtn" id="reset">Vynulovat postup</button></div>
+</section>
+<div class="foot">RICHY CZECH 2.0 · RICHY AI 1.0 · Uč se vlastním tempem.</div>
+</div>
+<div class="ai-backdrop" id="ai-backdrop" hidden></div>
+<aside class="ai-panel" id="ai-panel" aria-label="RICHY AI" aria-hidden="true">
+  <div class="ai-head">
+    <div><div class="ai-brand">✦ RICHY AI</div><div class="ai-status">OFFLINE CZECH ENGINE · PŘIPRAVENO</div></div>
+    <button class="ai-close" id="ai-close" aria-label="Zavřít asistenta">×</button>
+  </div>
+  <div class="ai-context" id="ai-context"></div>
+  <div class="ai-chat" id="ai-chat" aria-live="polite">
+    <div class="ai-message">Ahoj! Už vím, kterou úlohu právě řešíš. S čím ti pomohu?</div>
+  </div>
+  <div class="ai-options" id="ai-options"></div>
+  <div class="ai-footnote">RICHY AI pracuje lokálně v tomto HTML. Nepoužívá API ani internet.</div>
+</aside>
+
+<script>
+const data = {"parts":{"name":"Slovní druhy","icon":"§","desc":"Rozpoznávání a určování všech deseti slovních druhů","title":"Urči slovní druh","basics":[["Jaký slovní druh je slovo „běží“?","sloveso","Vyjadřuje děj."],["Jaký slovní druh je slovo „krásný“?","přídavné jméno","Vyjadřuje vlastnost."],["Jaký slovní druh je slovo „včera“?","příslovce","Určuje, kdy se něco stalo."],["Jaký slovní druh je slovo „my“?","zájmeno","Zastupuje osoby."],["Jaký slovní druh je slovo „pět“?","číslovka","Vyjadřuje počet."],["Jaký slovní druh je slovo „a“?","spojka","Spojuje slova nebo věty."],["Jaký slovní druh je slovo „pod“?","předložka","Stojí před jménem a vyjadřuje vztah."],["Jaký slovní druh je slovo „kéž“?","částice","Vyjadřuje přání."],["Jaký slovní druh je slovo „pes“?","podstatné jméno","Označuje osobu, zvíře, věc nebo jev."],["Jaký slovní druh je slovo „au“?","citoslovce","Vyjadřuje pocit nebo zvuk."]],"practice":[["Urči slovní druh slova „rychle“ ve větě: „Rychle doběhl domů.“","příslovce","Vyjadřuje způsob, jakým doběhl."],["Jaký slovní druh je slovo „několik“?","číslovka","Vyjadřuje neurčitý počet."],["Jaký slovní druh je slovo „něčí“?","zájmeno","Zastupuje nebo blíže určuje vlastníka."],["Jaký slovní druh je slovo „protože“?","spojka","Uvozuje vedlejší větu příčinnou."],["Urči slovní druh slova „zelený“ ve spojení „zelený strom“.","přídavné jméno","Vyjadřuje vlastnost stromu."],["Jaký slovní druh je slovo „bohužel“?","částice","Vyjadřuje postoj mluvčího."],["Urči slovní druh slova „během“ ve spojení „během dne“.","předložka","Spojuje se s podstatným jménem ve 2. pádě."],["Jaký slovní druh je slovo „kdosi“?","zájmeno","Je to neurčité zájmeno."],["Jaký slovní druh je slovo „spát“?","sloveso","Je to infinitiv slovesa."],["Jaký slovní druh je slovo „jedenáct“?","číslovka","Označuje počet."]],"challenge":[["Urči slovní druh slova „kolem“ ve větě: „Oběhli jsme kolem školy.“","předložka","Stojí před podstatným jménem v 2. pádě."],["Urči slovní druh slova „kolem“ ve větě: „Běželi jsme několik kol kolem.“","příslovce","V této větě není před ním jméno, označuje směr či místo."],["Jaký slovní druh je slovo „prý“?","částice","Vyjadřuje zprostředkovanou informaci."],["Jaký slovní druh je slovo „jakmile“?","spojka","Uvozuje vedlejší větu časovou."],["Urči slovní druh slova „čtení“ ve větě: „Čtení mě baví.“","podstatné jméno","Je to podstatné jméno slovesné."],["Jaký slovní druh je slovo „třikrát“?","příslovce","Vyjadřuje počet opakování děje."],["Urči slovní druh slova „svůj“ ve větě: „Petr si vzal svůj batoh.“","zájmeno","Jde o zvratné přivlastňovací zájmeno."],["Jaký slovní druh je slovo „však“ ve větě: „Chtěl přijít, však nemohl.“?","spojka","Spojuje dvě věty v odporovacím poměru."],["Jaký slovní druh je slovo „hle“?","citoslovce","Upozorňuje nebo vyjadřuje zvolání."],["Urči slovní druh slova „nejméně“ ve větě: „Přišlo nejméně deset lidí.“","příslovce","Vyjadřuje míru či dolní hranici."]]},"syntax":{"name":"Větné členy","icon":"⌁","desc":"Podmět, přísudek, rozvíjející větné členy a souvětí","title":"Urči větný člen nebo vztah","basics":[["Ve větě „Pes štěká.“ urči podmět.","pes","Ptáme se: kdo štěká?"],["Ve větě „Děti běhají.“ urči přísudek.","běhají","Přísudek vyjadřuje, co podmět dělá."],["Jaký větný člen je „v parku“ ve větě „Děti si hrály v parku.“?","příslovečné určení místa","Odpovídá na otázku kde?"],["Jaký větný člen je „červenou“ ve větě „Koupil červenou mikinu.“?","přívlastek","Rozvíjí podstatné jméno mikinu."],["Ve větě „Maminka uvařila oběd.“ urči předmět.","oběd","Ptáme se: co maminka uvařila?"],["Jaký větný člen je „ráno“ ve větě „Ráno odjíždíme.“?","příslovečné určení času","Odpovídá na otázku kdy?"],["Kolik vět je v souvětí „Přišel domů a začal číst.“?","2","Souvětí obsahuje dva přísudky."],["Jaký druh věty je „Zavři dveře.“?","rozkazovací","Věta vyjadřuje pokyn."],["Ve větě „Malý chlapec se směje.“ urči podmět.","chlapec","Ptáme se: kdo se směje?"],["Jaký větný člen je „velmi“ ve spojení „velmi rychlý běžec“?","příslovečné určení míry","Upřesňuje míru vlastnosti."]],"practice":[["Jaký větný člen je „na zahradě“ ve větě „Dědeček pracuje na zahradě.“?","příslovečné určení místa","Odpovídá na otázku kde?"],["Urči přísudek ve větě „Vlak přijel pozdě.“","přijel","Vyjadřuje děj, který vykonává podmět."],["Jaký větný člen je „svému bratrovi“ ve větě „Půjčil knihu svému bratrovi.“?","předmět","Ptáme se komu půjčil knihu?"],["Jaký druh vedlejší věty je „protože pršelo“ ve větě „Zůstali doma, protože pršelo.“?","příčinná","Vyjadřuje příčinu děje."],["Jaký poměr je mezi větami: „Chtěl přijít, ale onemocněl.“?","odporovací","Spojka ale vyjadřuje odporovací poměr."],["Kolik vět je v souvětí „Vím, že přijdeš, až skončíš.“?","3","Přísudky jsou vím, přijdeš a skončíš."],["Jaký větný člen je „dřevěný“ ve větě „Na stole ležel dřevěný model.“?","přívlastek","Rozvíjí podstatné jméno model."],["Jaký druh vedlejší věty je „aby uspěl“ ve větě „Pilně trénoval, aby uspěl.“?","účelová","Vyjadřuje účel trénování."],["Urči podmět ve větě „Na obloze zářily hvězdy.“","hvězdy","Co zářilo na obloze?"],["Jaký poměr je mezi větami: „Nezavolal ani nenapsal.“?","slučovací","Spojka ani vyjadřuje slučovací poměr."]],"challenge":[["Jaký druh vedlejší věty je „že se opozdí“ ve větě „Oznámil, že se opozdí.“?","předmětná","Ptáme se: co oznámil?"],["Jaký větný člen je „unavený“ ve větě „Unavený turista odpočíval.“?","přívlastek","Rozvíjí podstatné jméno turista."],["Jaký druh vedlejší věty je „ačkoli pršelo“ ve větě „Ačkoli pršelo, šli ven.“?","přípustková","Vyjadřuje okolnost, která ději nebránila."],["Jaký poměr je mezi větami: „Učil se, proto uspěl.“?","důsledkový","Druhá věta vyjadřuje důsledek první."],["Urči druh přísudku ve větě „Obloha zůstala zatažená.“","jmenný se sponou","Sloveso zůstala zde funguje jako spona."],["Jaký druh vedlejší věty je „kdo se bojí“ ve větě „Kdo se bojí, nesmí do lesa.“?","podmětná","Vedlejší věta zastupuje podmět."],["Jaký větný člen je „včera“ ve větě „Včera jsme navštívili muzeum.“?","příslovečné určení času","Odpovídá na otázku kdy?"],["Kolik vět je v souvětí „Řekl, že přijde, až skončí práci.“?","3","Souvětí obsahuje tři přísudky."],["Jaký druh vedlejší věty je „když se setmělo“ ve větě „Když se setmělo, odešli.“?","časová","Vyjadřuje, kdy odešli."],["Jaký poměr je mezi větami: „Nejenže vyhrál, ale také překonal rekord.“?","stupňovací","Druhá část zesiluje význam první."]]},"vocabulary":{"name":"Význam slov","icon":"◇","desc":"Synonyma, antonyma, homonyma, rčení a přísloví","title":"Pracuj s významem slov","basics":[["Napiš synonymum ke slovu „hezký“.","krásný","Synonymum je slovo podobného významu."],["Napiš antonymum ke slovu „vysoký“.","nízký","Antonymum má opačný význam."],["Jak se nazývají slova opačného významu?","antonyma","Například den a noc."],["Jak se nazývají slova podobného významu?","synonyma","Například krásný a hezký."],["Co znamená rčení „mít hlavu v oblacích“?","být zasněný","Jde o obrazné vyjádření."],["Napiš antonymum ke slovu „začátek“.","konec","Jde o opačný význam."],["Napiš synonymum ke slovu „rychlý“.","svižný","Obě slova vyjadřují vysokou rychlost."],["Co znamená slovo „odvážný“?","statečný","Označuje člověka, který se nebojí jednat."],["Jak se nazývá slovo, které má více významů?","mnohoznačné slovo","Například koruna může být na hlavě i na stromě."],["Co znamená přísloví „Bez práce nejsou koláče“?","bez úsilí nejsou výsledky","Výsledek obvykle vyžaduje práci."]],"practice":[["Napiš dvě synonyma ke slovu „mluvit“; uveď jedno.","hovořit","Hovořit je slovo podobného významu."],["Napiš antonymum ke slovu „štědrý“.","lakomý","Označuje opačnou vlastnost."],["Co znamená rčení „házet flintu do žita“?","vzdát se","Jde o obrazné vyjádření rezignace."],["Co znamená rčení „mít máslo na hlavě“?","mít vinu","Používá se pro člověka, který sám něco provedl."],["Jak se nazývají slova stejně znějící, ale s různým významem?","homonyma","Například zámek jako stavba a zámek u dveří."],["Napiš synonymum ke slovu „obtížný“.","náročný","Obě slova označují něco nesnadného."],["Napiš antonymum ke slovu „povrchní“.","hluboký","V přeneseném významu jde o opačný přístup."],["Co znamená spojení „vzít nohy na ramena“?","utéct","Jde o obrazné vyjádření rychlého útěku."],["Jaký význam má slovo „koruna“ ve spojení „koruna stromu“?","vrchní část stromu","Jde o přenesené pojmenování."],["Doplň přísloví: „Kdo jinému jámu kopá, …“","sám do ní padá","Přísloví varuje před škoděním druhým."]],"challenge":[["Vysvětli rčení „nosit dříví do lesa“ jedním slovem.","zbytečnost","Jde o činnost, která nemá smysl, protože je jí už dost."],["Jak se nazývá přenesené pojmenování založené na podobnosti?","metafora","Význam se přenáší na základě podobnosti."],["Jak se nazývá přenesené pojmenování založené na věcné souvislosti?","metonymie","Například číst Nerudu znamená číst jeho dílo."],["Napiš antonymum ke slovu „neústupný“.","ústupný","Označuje opačný postoj."],["Co znamená rčení „mít za ušima“?","být chytrý a mazaný","Vyjadřuje chytrost a vychytralost."],["Jaký je rozdíl mezi synonymy a homonymy?","synonyma mají podobný význam, homonyma stejnou podobu a různý význam","Jde o dvě odlišné jazykové skupiny."],["Co znamená přísloví „Dvakrát měř, jednou řež“?","nejprve vše dobře promysli","Před činem je vhodné vše pečlivě zvážit."],["Napiš synonymum ke slovu „rozvážný“.","uvážlivý","Obě slova označují člověka, který jedná s rozmyslem."],["Jak se nazývá ustálené obrazné slovní spojení, například „černá ovce“?","frazém","Jde o ustálené spojení s přeneseným významem."],["Co znamená rčení „jít s kůží na trh“?","riskovat a vystavit se hodnocení","Člověk veřejně nabídne vlastní práci nebo názor."]]},"orthography":{"name":"Pravopis","icon":"✎","desc":"I/Y, mě/mně, bě/bje, s/z, velká písmena a interpunkce","title":"Doplň správný pravopis","basics":[["Napiš správně: „m_šlenka“.","myšlenka","Ve slově myšlenka píšeme y."],["Doplň: Děti si hrály na vysokém ___. (hřiště)","hřišti","Jde o 6. pád podstatného jména hřiště."],["Napiš správně: „v_jímka“.","výjimka","Správný zápis je výjimka."],["Doplň: ___ se ten film líbí. (já)","mně","Ve vazbě mně se líbí použijeme tvar mně."],["Napiš správně: „měký“.","měkký","Přídavné jméno měkký má dvě k."],["Doplň: Děti ___ na hřišti. (běhat, minulý čas)","běhaly","Podmět děti je ženského rodu množného čísla."],["Napiš správně: „brzi ráno“.","brzy ráno","Příslovce brzy píšeme s y na konci."],["Doplň: S ___ kamarády jsme šli ven. (oba)","oběma","Správný tvar 7. pádu je oběma."],["Oprav větu: „Nevím proč nepřišel“.","Nevím, proč nepřišel.","Vedlejší větu oddělujeme čárkou."],["Napiš správně: „na shledanou“.","na shledanou","Toto ustálené spojení píšeme zvlášť."]],"practice":[["Doplň: Všichni ___ žáci dorazili včas. (pilný)","pilní","Přídavné jméno má tvar pilní."],["Napiš správně: „mnoho krát“.","mnohokrát","Příslovce mnohokrát píšeme dohromady."],["Doplň: Zahrada byla ___ květinami. (plný)","plná","Přídavné jméno se shoduje s podstatným jménem zahrada."],["Napiš správně spojení ve významu vzít něco s sebou.","s sebou","Předložka s se píše samostatně."],["Doplň: Zpráva mě velmi ___. (překvapit)","překvapila","Sloveso se píše s předponou pře-."],["Oprav interpunkci: „Až přijdeš zavolej mi“.","Až přijdeš, zavolej mi.","Vedlejší větu časovou oddělujeme čárkou."],["Napiš správně název obyvatel města Praha.","Pražan","Názvy obyvatel se píší s velkým písmenem."],["Doplň: ___ jsme se vydali na výlet. (všichni)","Všichni","Na začátku věty píšeme velké písmeno."],["Napiš správně: „s výjimkou“.","s výjimkou","Předložkové spojení píšeme odděleně."],["Doplň: Kdybychom to ___, ozvali bychom se. (vědět)","věděli","Jde o tvar podmiňovacího způsobu."]],"challenge":[["Vyber správné spojení ve významu podívat se na film: „shlédnout film“ / „zhlédnout film“.","zhlédnout film","Zhlédnout znamená podívat se na něco."],["Napiš správně: „svýjimkou“.","s výjimkou","Předložka s se píše zvlášť."],["Doplň: Děti se ___ vrátily domů. (sám)","samy","Zájmeno samy se vztahuje k podmětu děti."],["Oprav interpunkci: „Myslím že máš pravdu“.","Myslím, že máš pravdu.","Před vedlejší větou uvedenou spojkou že píšeme čárku."],["Doplň: Byl to jeden z ___ okamžiků dne. (krásný)","nejkrásnějších","Po spojení jeden z následuje 2. pád množného čísla."],["Napiš správně název svátku „vánoce“.","Vánoce","Názvy významných svátků píšeme s velkým písmenem."],["Oprav větu: „Přijdu až skončím práci“.","Přijdu, až skončím práci.","Vedlejší větu časovou oddělujeme čárkou."],["Doplň: V ___ horách jsme strávili týden. (Krkonoše)","Krkonoších","Název pohoří se píše s velkým písmenem."],["Napiš správně: „výjimka potvrzuje pravidlo“.","Výjimka potvrzuje pravidlo.","Na začátku věty píšeme velké písmeno."],["Oprav interpunkci: „Nevěděl kdy má přijít a proto čekal“.","Nevěděl, kdy má přijít, a proto čekal.","Vedlejší věta se odděluje čárkami."]]},"morphology":{"name":"Tvarosloví","icon":"Aa","desc":"Pády, vzory, skloňování, časování a mluvnické kategorie","title":"Urči správný tvar a kategorii","basics":[["Kolik pádů má čeština?","7","Čeština má sedm pádů."],["Jaký pád je ve spojení „bez kamaráda“?","2. pád","Předložka bez se pojí s druhým pádem."],["Jaký pád je ve spojení „ke škole“?","3. pád","Ptáme se ke komu, k čemu."],["Urči rod podstatného jména „město“.","střední","Město je podstatné jméno rodu středního."],["Urči číslo ve spojení „psi běželi“.","množné","Mluvíme o více psech."],["Jaký je infinitiv slovesa „píše“?","psát","Infinitiv je základní neurčitý tvar slovesa."],["Urči osobu ve větě „Píšeme dopis.“","1. osoba","Podmětem je my."],["Jaký vzor má podstatné jméno „žena“?","žena","Žena se skloňuje podle vzoru žena."],["Jaký vzor má podstatné jméno „město“?","město","Město je vzor podstatných jmen rodu středního."],["Urči čas slovesa „poběží“.","budoucí","Sloveso vyjadřuje děj, který teprve nastane."]],"practice":[["Urči pád slova „učiteli“ ve větě „Mluvili jsme s učiteli.“","7. pád","Ptáme se s kým, s čím."],["Jaký vzor má podstatné jméno „hrad“?","hrad","Hrad je vzor rodu mužského neživotného."],["Urči rod slova „radost“.","ženský","Říkáme ta radost."],["Urči osobu a číslo slovesa „přijdete“.","2. osoba množného čísla","Tvar odpovídá zájmenu vy."],["Jaký pád má slovo „knihami“?","7. pád","Ptáme se s kým, s čím."],["Urči vid slovesa „napsat“.","dokonavý","Děj je vyjádřen jako ukončený."],["Jaký vzor má podstatné jméno „kuře“?","kuře","Jde o vzor rodu středního."],["Urči stupeň přídavného jména „nejrychlejší“.","3. stupeň","Jde o superlativ."],["Urči čas slovesa „četli jsme“.","minulý","Sloveso vyjadřuje již proběhlý děj."],["Jaký pád má slovo „kamarádovi“ ve větě „Dal jsem kamarádovi dárek.“?","3. pád","Ptáme se komu jsem dal dárek."]],"challenge":[["Urči vid slovesa „přečítat“.","nedokonavý","Vyjadřuje probíhající nebo opakovaný děj."],["Urči mluvnickou kategorii, kterou vyjadřuje dvojice „jednotné – množné“.","číslo","Jde o mluvnické číslo."],["Jaký vzor má podstatné jméno „kost“?","kost","Jde o vzor rodu ženského."],["Urči pád slova „svými“ ve spojení „se svými přáteli“.","7. pád","Ptáme se s kým, s čím."],["Urči druh zájmena „kdokoliv“.","neurčité","Označuje neurčitou osobu."],["Urči způsob slovesa ve větě „Kéž by přišel.“","podmiňovací","Tvar by přišel vyjadřuje podmiňovací způsob."],["Urči stupeň přídavného jména „méně náročný“.","2. stupeň","Druhý stupeň vyjadřuje nižší míru vlastnosti."],["Jaký vzor má podstatné jméno „stavení“?","stavení","Jde o vzor rodu středního."],["Urči osobu, číslo a čas slovesa „přinesli jsme“.","1. osoba množného čísla, minulý čas","Podmět je my a děj se stal v minulosti."],["Jaký druh zájmena je „jenž“?","vztažné","Zájmeno jenž uvádí vedlejší větu nebo odkazuje k podstatnému jménu."]]},"reading":{"name":"Práce s textem","icon":"▤","desc":"Porozumění, vyhledávání informací a interpretace textu","title":"Odpověz podle textu","basics":[["Přečti text: „Eva si připravila batoh, protože ráno odjížděla na výlet.“ Proč si Eva připravila batoh?","na výlet","Ráno odjížděla na výlet."],["Přečti text: „V knihovně panovalo ticho. Jen u okna si dva žáci šeptali.“ Co narušovalo ticho?","šeptání žáků","Dva žáci si šeptali."],["Přečti text: „Vlak měl zpoždění deset minut.“ Jak dlouhé bylo zpoždění?","10 minut","Údaj je uveden přímo v textu."],["Přečti text: „Po dešti se objevila duha.“ Co se objevilo po dešti?","duha","Text to říká přímo."],["Přečti text: „Tomáš si půjčil knihu o vesmíru. Nejvíce ho zajímaly planety.“ Co ho zajímalo nejvíce?","planety","Druhá věta uvádí jeho zájem."],["Přečti text: „Obchod zavíral v šest. Jana dorazila v půl šesté.“ V kolik Jana dorazila?","17:30","Půl šesté znamená 17:30."],["Přečti text: „Na výpravu si děti vzaly mapu a svačinu.“ Uveď jednu věc, kterou si vzaly.","mapu","V textu jsou uvedeny mapa a svačina."],["Přečti text: „Muzeum je zavřené každé pondělí.“ Který den je zavřené?","pondělí","Informace je uvedena přímo."],["Přečti text: „Když se setmělo, rozsvítili strom.“ Kdy strom rozsvítili?","po setmění","Nejprve se setmělo, potom strom rozsvítili."],["Přečti text: „Alena měla raději kolo než běh.“ Co upřednostňovala?","jízdu na kole","Text přímo porovnává obě činnosti."]],"practice":[["Přečti text: „Přestože byl unavený, dokončil domácí úkol.“ Jaký význam má slovo „přestože“?","přípustka","Vyjadřuje okolnost, která ději nebránila."],["Přečti text: „Pavel nejprve uklidil pokoj, potom si připravil tašku.“ Co udělal jako první?","uklidil pokoj","Slovo nejprve označuje první činnost."],["Přečti text: „Kvůli silnému větru pořadatelé zrušili koncert.“ Proč byl koncert zrušen?","kvůli silnému větru","Příčina je uvedena na začátku věty."],["Přečti text: „V soutěži získala Klára 18 bodů z 20.“ Kolik bodů nezískala?","2","Od maxima 20 odečti 18."],["Přečti text: „Knihovna otevřela v 9 hodin a zavřela v 17 hodin.“ Kolik hodin byla otevřená?","8 hodin","Od 17 odečti 9."],["Přečti text: „Marek si vzal deštník, protože podle předpovědi mělo pršet.“ Proč si vzal deštník?","mělo pršet","Předpověď očekávala déšť."],["Přečti text: „Zatímco sestra četla, bratr skládal model.“ Co dělal bratr?","skládal model","Činnost bratra je uvedena ve druhé části souvětí."],["Přečti text: „V parku vysadili deset lip a pět dubů.“ Kolik stromů vysadili celkem?","15","Sečti deset lip a pět dubů."],["Přečti text: „Výstava potrvá od 3. do 18. května.“ Kterého měsíce se výstava týká?","května","Oba uvedené dny spadají do května."],["Přečti text: „Autobus odjíždí v 7:45. Cestující mají být na zastávce o deset minut dříve.“ V kolik mají přijít?","7:35","Od času odjezdu odečti deset minut."]],"challenge":[["Přečti text: „Přestože předpověď slibovala déšť, závod se uskutečnil. Pořadatelé však přesunuli vyhlášení do haly.“ Proč se vyhlášení přesunulo?","kvůli počasí","Text naznačuje souvislost s očekávaným deštěm."],["Přečti text: „Počet návštěvníků vzrostl z 800 na 1 000.“ O kolik návštěvníků se zvýšil?","200","Rozdíl je 1 000 − 800."],["Přečti text: „První autobus přijel v 8:12, druhý o 18 minut později.“ Kdy přijel druhý autobus?","8:30","K času 8:12 přičti 18 minut."],["Přečti text: „V anketě hlasovalo 120 lidí. Pro návrh bylo 75, proti 30 a zbytek se zdržel.“ Kolik lidí se zdrželo?","15","Od 120 odečti 75 a 30."],["Přečti text: „Kniha má 240 stran. Jana přečetla první den čtvrtinu a druhý den dalších 60 stran.“ Kolik stran jí zbývá?","120","Čtvrtina z 240 je 60; celkem přečetla 120 stran."],["Přečti text: „Vlak měl původně odjíždět v 14:25. Odjezd byl posunut o 35 minut.“ V kolik odjel?","15:00","Přičti 35 minut k původnímu času."],["Přečti text: „Někteří žáci zvolili biologii, jiní chemii; největší skupina si vybrala fyziku.“ Který předmět zvolila největší skupina?","fyziku","Odpověď je uvedena v druhé části věty."],["Přečti text: „Z celkových 50 přihlášených se dostavilo 42 uchazečů.“ Kolik uchazečů nepřišlo?","8","Rozdíl mezi přihlášenými a přítomnými je 8."],["Přečti text: „Přestože muzeum zavíralo v 18 hodin, poslední prohlídka začala už v 16:30 a trvala 75 minut.“ V kolik skončila?","17:45","75 minut je 1 hodina a 15 minut."],["Přečti text: „V pondělí přečetl 18 stran, v úterý dvojnásobek a ve středu o 7 stran méně než v úterý.“ Kolik stran přečetl ve středu?","29","V úterý 36, ve středu 36 − 7 = 29."]]}};
+const $=id=>document.getElementById(id);
+let topic="parts",level="basics",index=0,checked=false;
+let progress={};
+try{progress=JSON.parse(localStorage.getItem("richyCzech2Progress")||"{}")||{}}catch(e){progress={}}
+Object.keys(data).forEach(k=>{if(!progress[k])progress[k]={basics:[],practice:[],challenge:[]};["basics","practice","challenge"].forEach(l=>{if(!Array.isArray(progress[k][l]))progress[k][l]=[]})});
+function tasks(){return data[topic][level]}
+function currentSolved(){return progress[topic][level]}
+function save(){localStorage.setItem("richyCzech2Progress",JSON.stringify(progress))}
+function levelName(){return {basics:"Základy",practice:"Procvičení",challenge:"Výzva"}[level]}
+function normalize(s){return String(s).toLocaleLowerCase("cs-CZ").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim()}
+function render(){
+ const t=data[topic],task=tasks()[index];checked=currentSolved().includes(index);
+ $("task-meta").innerHTML=`Úloha ${index+1} z ${tasks().length} <span>|</span> ${t.name} · ${levelName()}`;
+ $("task-title").textContent=t.title;
+ const prompt=task[0];
+ const quoted=prompt.match(/[„"]([^“”"]+)[“”"]/);
+ if(quoted){
+   const colon=prompt.indexOf(":");
+   let instruction=colon>=0 ? prompt.slice(colon+1).trim() : prompt.replace(quoted[0],"").trim();
+   if(!instruction) instruction="Napiš slovo ve správném tvaru.";
+   const safeWord=quoted[1].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+   const safeInstruction=instruction.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+   $("question").innerHTML=`<div class="source-word">${safeWord}</div><div class="question-text">${safeInstruction}</div>`;
+ }else{
+   $("question").textContent=prompt;
+ }
+ $("answer").value="";$("answer").disabled=checked;$("check").disabled=checked;
+ $("next").disabled=!checked;$("feedback").className="feedback";$("feedback").textContent="";$("feedback").style.display="none";$("feedback").dataset.hintOpen="no";
+ if(checked){$("feedback").className="feedback good";$("feedback").textContent="✓ Správně! Tento úkol už máš splněný.";}
+ $("hint").textContent="ⓘ Nápověda";$("skip").disabled=checked;
+ document.querySelectorAll(".topic").forEach(b=>b.classList.toggle("active",b.dataset.topic===topic));
+ document.querySelectorAll(".level").forEach(b=>b.classList.toggle("active",b.dataset.level===level));
+ updateProgress();
+}
+function updateProgress(){
+ let total=Object.keys(data).reduce((sum,k)=>sum+["basics","practice","challenge"].reduce((n,l)=>n+progress[k][l].length,0),0);
+ $("total").textContent=total;$("bar-fill").style.width=(total/180*100)+"%";
+ Object.keys(data).forEach(k=>$("count-"+k).textContent=["basics","practice","challenge"].reduce((n,l)=>n+progress[k][l].length,0)+"/30");
+ $("progress-topic").textContent=data[topic].name+" · "+levelName();$("progress-count").textContent=currentSolved().length+" / "+tasks().length;
+ $("tiles").innerHTML="";
+ tasks().forEach((_,i)=>{let b=document.createElement("button");b.className="tile"+(currentSolved().includes(i)?" done":"")+(i===index?" current":"");b.textContent=currentSolved().includes(i)?i+1+" ✓":i+1;b.title="Úloha "+(i+1);b.onclick=()=>{index=i;render()};$("tiles").appendChild(b)});
+}
+function check(){
+ if(checked)return;let raw=$("answer").value.trim();
+ if(!raw){$("feedback").className="feedback bad";$("feedback").style.display="block";$("feedback").textContent="Napiš prosím odpověď.";return}
+ let expected=tasks()[index][1],ok=normalize(raw)===normalize(expected);
+ if(ok){currentSolved().push(index);currentSolved().sort((a,b)=>a-b);save();checked=true;$("answer").disabled=true;$("check").disabled=true;$("next").disabled=false;$("feedback").className="feedback good";$("feedback").style.display="block";$("feedback").textContent="✓ Správně! Paráda, úloha je vyřešená.";}
+ else{$("feedback").className="feedback bad";$("feedback").style.display="block";$("feedback").textContent="Ještě to není ono. Zkus odpověď znovu nebo využij nápovědu.";}
+ updateProgress();
+}
+document.querySelectorAll(".topic").forEach(b=>b.onclick=()=>{topic=b.dataset.topic;index=0;render()});
+document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{level=b.dataset.level;index=0;render()});
+$("check").onclick=check;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+$("next").onclick=()=>{if(index<tasks().length-1)index++;else index=0;render()};
+$("hint").onclick=()=>{const box=$("feedback");if(box.dataset.hintOpen==="yes"){box.dataset.hintOpen="no";box.className="feedback";box.textContent="";box.style.display="none";return;}box.dataset.hintOpen="yes";box.className="feedback";box.textContent="Nápověda: "+tasks()[index][2];box.style.display="block";box.style.background="#f7f0df";box.style.color="#70552d";};
+$("skip").onclick=()=>{if(index<tasks().length-1)index++;else index=0;render()};
+$("reset").onclick=()=>{if(confirm("Opravdu chceš vynulovat celý postup ve všech tématech a obtížnostech?")){progress={};Object.keys(data).forEach(k=>progress[k]={basics:[],practice:[],challenge:[]});save();index=0;render();}};
+render();
+
+// RICHY AI 1.0 — lokální jazykový pomocník navázaný na skutečná data aktuální úlohy.
+const aiPanel=$("ai-panel"),aiChat=$("ai-chat");
+let aiLastOutcome=null,aiQuestionKey="";
+function aiTask(){return tasks()[index]}
+function aiKey(){return [topic,level,index].join(":")}
+function aiEscape(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function aiContext(){
+ const t=data[topic],q=aiTask()[0],answer=$("answer").value.trim();
+ $("ai-context").innerHTML=
+  '<span class="ai-context-label">AKTUÁLNÍ ÚLOHA</span>'+
+  '<strong>'+aiEscape(t.name)+'</strong> · '+aiEscape(levelName())+' · Úloha '+(index+1)+' z '+tasks().length+
+  '<span class="ai-context-question">'+aiEscape(q)+'</span>'+
+  '<span class="ai-context-label" style="margin-top:10px">TVOJE AKTUÁLNÍ ODPOVĚĎ</span>'+
+  '<span class="ai-context-answer">'+(answer?aiEscape(answer):'Zatím bez odpovědi')+'</span>';
+}
+function aiDimPrevious(){
+ [...aiChat.children].forEach(el=>{el.classList.add("is-old");el.classList.remove("is-current")});
+}
+function aiSay(content){
+ aiDimPrevious();
+ const d=document.createElement("div");d.className="ai-message is-current";d.innerHTML=content;
+ aiChat.appendChild(d);aiChat.scrollTop=aiChat.scrollHeight;
+}
+function aiOptions(items){
+ [...aiChat.querySelectorAll(".ai-options")].forEach(el=>el.classList.add("is-old"));
+ const box=document.createElement("div");box.className="ai-options";
+ items.forEach(item=>{
+  const b=document.createElement("button");b.className="ai-option";b.type="button";b.textContent=item.label;
+  b.onclick=item.action;box.appendChild(b);
+ });
+ aiChat.appendChild(box);aiChat.scrollTop=aiChat.scrollHeight;
+}
+function aiRefreshContextIfOpen(){if(aiPanel.classList.contains("open"))aiContext()}
+function aiOpen(){
+ aiQuestionKey=aiKey();aiLastOutcome=null;aiContext();
+ aiChat.innerHTML='<div class="ai-message is-current">Ahoj! Poznal jsem tvoji aktuální úlohu. Co potřebuješ?</div>';
+ $("ai-options").innerHTML="";aiShowMainOptions();
+ aiPanel.classList.add("open");aiPanel.setAttribute("aria-hidden","false");$("ai-backdrop").hidden=false;
+}
+function aiClose(){aiPanel.classList.remove("open");aiPanel.setAttribute("aria-hidden","true");$("ai-backdrop").hidden=true}
+function aiShowMainOptions(){
+ $("ai-options").innerHTML="";
+ aiOptions([
+  {label:"📖 Přečíst původní nápovědu",action:()=>{
+   const t=aiTask();aiSay("<strong>Původní nápověda z této úlohy:</strong><br>"+aiEscape(t[2]));aiAfterHelp();
+  }},
+  {label:"🧠 Vysvětlit vlastními slovy",action:()=>{
+   const explanations={
+    parts:"Nejdřív se podívej na slovo přímo v zadání a zkus určit, jakou práci ve větě vykonává. Rozhodující je jeho význam a použití v kontextu, ne pouze jeho samotný tvar.",
+    syntax:"Začni tím, že najdeš sloveso v určitém tvaru. Potom se ptej, kdo nebo co děj vykonává a na která slova se můžeš ze slovesa zeptat. U rozvíjejících členů vždy ověř, které slovo blíže určují.",
+    vocabulary:"Zaměř se na význam slova nebo celého spojení. Zkus ho nahradit jiným výrazem a ověř, zda význam zůstane podobný, bude opačný, nebo se změní podle kontextu.",
+    orthography:"Nejdřív si všimni, jaký je to slovní druh a v jaké větě se výraz používá. Potom uplatni příslušné pravopisné pravidlo a nakonec si celou větu znovu přečti.",
+    morphology:"Polož si správnou mluvnickou otázku a urči, co přesně máš zjistit: pád, rod, číslo, osobu, čas, způsob, vid nebo vzor. Potom porovnej tvar s odpovídajícím vzorem.",
+    reading:"Vrať se k textu a najdi větu, která obsahuje potřebnou informaci. Rozliš, co text říká přímo a co musíš odvodit. U číselných údajů si klidně vypiš jednotlivé hodnoty."
+   };
+   const t=aiTask();
+   aiSay("<strong>Pojďme na to krok za krokem.</strong><br>"+aiEscape(explanations[topic]||"Pozorně si přečti zadání, vyhledej důležitou informaci a postupuj po jednotlivých krocích.")+
+    "<br><br><strong>Nápověda k této úloze:</strong> "+aiEscape(t[2])+
+    "<br><br>Teď zkus odpovědět do hlavního políčka. RICHY CZECH tvoji odpověď zkontroluje.");
+   aiAfterHelp();
+  }},
+  {label:"✏️ Procvičit pomocí 3 možností",action:aiStartQuiz}
+ ]);
+}
+function aiAfterHelp(){
+ aiOptions([
+  {label:"Zkusit odpovědět",action:()=>aiSay("Zadej odpověď do políčka u úlohy a stiskni <strong>Zkontrolovat</strong>.")},
+  {label:"Vysvětlit ještě jednodušeji",action:()=>{
+   const t=aiTask();
+   aiSay("<strong>Jednodušší vysvětlení:</strong><br>"+aiEscape(t[2])+
+    "<br><br>Zaměř se jen na jednu důležitou věc ze zadání. Zkus ji určit a teprve potom sestav celou odpověď.");
+   aiAfterHelp();
+  }},
+  {label:"Zpět na nabídku pomoci",action:aiShowMainOptions}
+ ]);
+}
+function aiDistractors(){
+ const correct=String(aiTask()[1]);
+ const all=[];
+ // Nejprve nabídneme odpovědi z nejbližších úloh stejného tématu a obtížnosti.
+ const sameLevel=tasks();
+ for(let distance=1;distance<sameLevel.length;distance++){
+  const right=index+distance,left=index-distance;
+  if(right<sameLevel.length)all.push(String(sameLevel[right][1]));
+  if(left>=0)all.push(String(sameLevel[left][1]));
+ }
+ // Pokud je potřeba, doplníme další skutečné odpovědi z jiných obtížností téhož tématu.
+ ["basics","practice","challenge"].forEach(l=>data[topic][l].forEach((q,i)=>{
+  if(!(l===level&&i===index))all.push(String(q[1]));
+ }));
+ const norm=v=>String(v).toLocaleLowerCase("cs-CZ").trim().replace(/\\s+/g," ");
+ const unique=[...new Set(all.filter(v=>norm(v)!==norm(correct)))];
+ return unique.slice(0,2);
+}
+function aiShuffle(a){
+ const out=a.slice();
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
+ return out;
+}
+function aiStartQuiz(){
+ const t=aiTask(),wrong=aiDistractors();
+ if(wrong.length<2){
+  aiSay("Pro tuto úlohu nemám dostatek odlišných možností. Můžeš využít původní nápovědu a hlavní kontrolu odpovědi.");
+  aiOptions([{label:"Přečíst nápovědu",action:()=>{aiSay(aiEscape(t[2]));aiAfterHelp()}},{label:"Zpět na nabídku pomoci",action:aiShowMainOptions}]);
+  return;
+ }
+ const choices=aiShuffle([{value:String(t[1]),correct:true},{value:wrong[0],correct:false},{value:wrong[1],correct:false}]);
+ aiSay("<strong>Vyber jednu ze tří možností:</strong><br>"+aiEscape(t[0]));
+ aiOptions(choices.map(choice=>({label:choice.value,action:()=>{
+  const ok=choice.correct;aiLastOutcome=ok?"correct":"wrong";
+  if(ok){
+   aiSay("<strong>✓ Správně!</strong><br>Vybral jsi správnou odpověď: <strong>"+aiEscape(t[1])+"</strong>.<br>Dobrá práce! Tvoje volba odpovídá řešení této konkrétní úlohy.");
+  }else{
+   aiSay("<strong>Tohle není správně.</strong><br>Vybral jsi: <strong>"+aiEscape(choice.value)+"</strong>.<br>Správná odpověď je: <strong>"+aiEscape(t[1])+"</strong>.<br><br><strong>Proč?</strong> "+aiEscape(t[2]));
+  }
+  aiShowAdaptiveOptions(ok);
+ }})));
+}
+function aiShowAdaptiveOptions(correct){
+ $("ai-options").innerHTML="";
+ if(correct){
+  aiOptions([
+   {label:"➡️ Pokračovat na další úlohu",action:()=>{
+    aiClose();if(index<tasks().length-1){index++;render()}else{aiSay("Tohle byla poslední úloha v této obtížnosti. Vyber jinou obtížnost nebo téma.");}
+   }},
+   {label:"🔥 Zkusit další obtížnost",action:()=>{
+    const order=["basics","practice","challenge"],next=order[Math.min(order.indexOf(level)+1,2)];
+    aiClose();if(next!==level){level=next;index=0;render()}else if(index<tasks().length-1){index++;render()}
+   }},
+   {label:"🔁 Procvičit stejnou úlohu znovu",action:aiStartQuiz}
+  ]);
+ }else{
+  aiOptions([
+   {label:"💡 Vysvětlit, kde vznikla chyba",action:()=>{
+    const t=aiTask();aiSay("<strong>Správný postup:</strong><br>"+aiEscape(t[2])+"<br><br>Správná odpověď je <strong>"+aiEscape(t[1])+"</strong>.");
+    aiOptions([{label:"Zkusit otázku znovu",action:aiStartQuiz},{label:"Zpět na nabídku pomoci",action:aiShowMainOptions}]);
+   }},
+   {label:"🟢 Vrátit se k základům",action:()=>{
+    aiSay("Doporučuji upevnit základy stejného tématu. Přepnu tě na úvodní úlohy v obtížnosti Základy.");
+    aiOptions([{label:"Otevřít Základy",action:()=>{aiClose();level="basics";index=0;render()}},{label:"Zkusit tuto otázku znovu",action:aiStartQuiz}]);
+   }},
+   {label:"🔄 Zkusit stejnou otázku znovu",action:aiStartQuiz}
+  ]);
+ }
+}
+$("ai-open").onclick=aiOpen;$("ai-close").onclick=aiClose;$("ai-backdrop").onclick=aiClose;
+$("answer").addEventListener("input",aiRefreshContextIfOpen);
+const originalRender=render;
+render=function(){originalRender();if(aiPanel.classList.contains("open")){if(aiQuestionKey!==aiKey()){aiQuestionKey=aiKey();aiLastOutcome=null;aiChat.innerHTML='<div class="ai-message is-current">Úloha se změnila. Načítám nový kontext pro RICHY AI.</div>';$("ai-options").innerHTML="";aiShowMainOptions()}aiContext()}};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&aiPanel.classList.contains("open"))aiClose()});
+render();
+
+// Automatic season number follows the current calendar year (26 → 27 → …).
+(function initSeasonNumber(){const el=document.getElementById("season-number");if(el)el.textContent="SEZÓNA "+String(new Date().getFullYear()).slice(-2)})();
+
+// Countdown to the first regular JPZ date in 2027 (four-year fields: 12 April).
+(function initExamCountdown(){
+ const target=new Date(2027,3,12,0,0,0,0).getTime();
+ const ids={days:document.getElementById("exam-days"),hours:document.getElementById("exam-hours"),minutes:document.getElementById("exam-minutes"),seconds:document.getElementById("exam-seconds")};
+ const title=document.querySelector(".exam-title"),note=document.getElementById("exam-date-note"),timer=document.getElementById("exam-timer");
+ function tick(){const remaining=target-Date.now();if(remaining<=0){if(title)title.textContent="Přijímačky 2027 jsou tady!";if(note)note.textContent="První řádný termín JPZ připadá na 12. dubna 2027.";if(timer)timer.style.display="none";return}
+  const days=Math.floor(remaining/86400000),hours=Math.floor((remaining%86400000)/3600000),minutes=Math.floor((remaining%3600000)/60000),seconds=Math.floor((remaining%60000)/1000);
+  for(const [key,value] of Object.entries({days,hours,minutes,seconds}))if(ids[key])ids[key].textContent=String(value).padStart(2,"0");
+ }
+ tick();setInterval(tick,1000);
+})();
+
+// Seasonal appearance switch: classic → Christmas → spring; saved locally.
+(function initSeasonalTheme(){const button=document.getElementById("season-toggle");if(!button)return;const themes=["christmas","spring","classic"];const labels={christmas:"🎄 Vánoční vzhled",spring:"🌷 Jarní vzhled",classic:"✨ Klasický vzhled"};let theme="christmas";try{const saved=localStorage.getItem("richyCzechTheme");if(saved&&themes.includes(saved))theme=saved;else{const legacy=localStorage.getItem("richyCzechChristmasTheme");if(legacy==="off")theme="classic"}}catch(e){}function apply(){document.body.classList.remove("christmas","spring");if(theme!=="classic")document.body.classList.add(theme);button.setAttribute("aria-pressed",String(theme!=="classic"));button.textContent=labels[theme];button.title="Kliknutím přepneš vzhled: vánoční → jarní → klasický"}button.addEventListener("click",function(){theme=themes[(themes.indexOf(theme)+1)%themes.length];try{localStorage.setItem("richyCzechTheme",theme)}catch(e){}apply()});apply()})();
+
+</script>
+
+
+
+</body></html>
